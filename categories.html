@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | The Everyday Edit</title>
+    <link rel="stylesheet" href="css/categories.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <h2>The Everyday Edit</h2>
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="dashboard.html">Overview</a>
+                <a href="categories.html" class="active">Categories</a>
+                <a href="#">Products</a>
+                <a href="#">Add New Product</a>
+                <a href="#">Image Storage</a>
+            </nav>
+
+            <button id="logout-button">Logout</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Manage Categories</h1>
+                <p>Create and organise your store collections.</p>
+            </header>
+
+            <section class="category-form">
+                <h2>Add New Category</h2>
+
+                <form id="category-form">
+
+                    <label for="category-name">Category Name</label>
+                    <input
+                        type="text"
+                        id="category-name"
+                        placeholder="e.g. Home Decor"
+                        required
+                    >
+
+                    <label for="parent-category">Category Type</label>
+                    <select id="parent-category">
+                        <option value="">Main Category</option>
+                    </select>
+
+                    <label for="category-image">Category Image</label>
+                    <input
+                        type="file"
+                        id="category-image"
+                        accept="image/png, image/jpeg, image/webp"
+                    >
+
+                    <button type="submit">Add Category</button>
+
+                    <p id="category-message"></p>
+
+                </form>
+            </section>
+
+            <section class="category-list">
+                <h2>Your Categories</h2>
+
+                <div id="categories-container">
+                    Loading categories...
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/categories.js"></script>
+
+</body>
+</html>

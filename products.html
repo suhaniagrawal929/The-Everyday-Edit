@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products | The Everyday Edit</title>
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <h2>The Everyday Edit</h2>
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav>
+                <a href="dashboard.html">Overview</a>
+                <a href="categories.html">Categories</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="#">Add New Product</a>
+                <a href="#">Image Storage</a>
+            </nav>
+
+            <button id="logout-button">Logout</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header>
+                <h1>Manage Products</h1>
+                <p>Add and organise products in your store.</p>
+            </header>
+
+            <section class="product-form">
+
+                <h2>Add New Product</h2>
+
+                <form id="product-form">
+
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name"
+                        placeholder="e.g. Golden Arch Mirror" required>
+
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description"
+                        placeholder="Enter product description"></textarea>
+
+                    <label for="product-category">Category</label>
+                    <select id="product-category" required>
+                        <option value="">Select Category</option>
+                    </select>
+
+                    <label for="product-image">Product Image</label>
+                    <input type="file" id="product-image"
+                        accept="image/png, image/jpeg, image/webp">
+
+                    
+
+                    <label for="affiliate-link">Amazon Affiliate Link</label>
+                    <input type="url" id="affiliate-link"
+                        placeholder="Paste your Amazon affiliate link" required>
+
+                    <button type="submit">Add Product</button>
+
+                    <p id="product-message"></p>
+
+                </form>
+
+            </section>
+
+            <section class="product-list">
+    <h2>Your Categories</h2>
+
+    <div id="product-categories-container">
+        Loading categories...
+    </div>
+</section>
+
+<section class="product-list" id="selected-category-section" hidden>
+    <h2 id="selected-category-name">Category Products</h2>
+
+    <button type="button" id="add-category-product">
+        + Add Product
+    </button>
+
+    <div id="products-container">
+        Select a category first.
+    </div>
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/products.js"></script>
+
+</body>
+</html>

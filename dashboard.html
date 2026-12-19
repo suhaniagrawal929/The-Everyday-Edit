@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | The Everyday Edit</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>The Everyday Edit</h2>
+        <p class="sidebar-label">ADMIN PANEL</p>
+
+        <nav>
+            <a href="#" class="active" data-section="overview">Overview</a>
+            <a href="#" data-section="categories">Categories</a>
+            <a href="#" data-section="products">Manage Products</a>
+            <a href="#" data-section="products" data-action="add-product">+ Add Product</a>
+            <a href="#" data-section="storage">Image Storage</a>
+        </nav>
+
+        <button id="logout-button">Logout</button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- ================================= -->
+        <!-- OVERVIEW SECTION -->
+        <!-- ================================= -->
+
+        <section class="page-section" id="overview-section">
+
+            <header>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to The Everyday Edit admin panel.</p>
+            </header>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Categories</h3>
+                    <p id="category-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Products</h3>
+                    <p id="product-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Subcategories</h3>
+                    <p id="subcategory-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Stored Images</h3>
+                    <p id="image-count">0</p>
+                </div>
+
+            </section>
+
+            <section class="recent-products">
+
+                <h2>Recently Added Products</h2>
+
+                <div id="recent-products-container">
+                    Loading products...
+                </div>
+
+            </section>
+
+            <section class="welcome-card">
+
+                <h2>Welcome to The Everyday Edit!</h2>
+
+                <p>
+                    Manage your store categories, products and images
+                    from one place.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- CATEGORIES SECTION -->
+        <!-- ================================= -->
+
+        <section class="page-section" id="categories-section" hidden>
+
+            <header>
+                <h1>Manage Categories</h1>
+                <p>Create and organise your store collections.</p>
+            </header>
+
+            <section class="category-form">
+
+                <h2>Add New Category</h2>
+
+                <form id="category-form">
+
+                    <label for="category-name">
+                        Category Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="category-name"
+                        placeholder="e.g. Home Decor"
+                        required
+                    >
+
+                    <label for="parent-category">
+                        Category Type
+                    </label>
+
+                    <select id="parent-category">
+                        <option value="">Main Category</option>
+                    </select>
+
+                    <label for="category-image">
+                        Category Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="category-image"
+                        accept="image/png, image/jpeg, image/webp"
+                    >
+
+                    <button type="submit">
+                        Add Category
+                    </button>
+
+                    <p id="category-message"></p>
+
+                </form>
+
+            </section>
+
+
+            <section class="category-list">
+
+                <h2>Your Categories</h2>
+
+                <div id="categories-container">
+                    Loading categories...
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PRODUCTS SECTION -->
+        <!-- ================================= -->
+
+        <section class="page-section" id="products-section" hidden>
+
+
+            <!-- MANAGE PRODUCTS VIEW -->
+
+            <div id="manage-products-view">
+
+                <header>
+                    <h1>Manage Products</h1>
+                    <p>Search, edit and organise your store products.</p>
+                </header>
+
+                <section class="product-list">
+
+                    <h2>Your Categories</h2>
+
+                    <div class="product-management-tools">
+
+                        <input
+                            type="text"
+                            id="admin-product-search"
+                            placeholder="Search products by name..."
+                        >
+
+                        <select id="admin-category-filter">
+                            <option value="">All Categories</option>
+                        </select>
+
+                    </div>
+
+                    <div id="product-categories-container">
+                        Loading categories...
+                    </div>
+
+                </section>
+
+
+                <!-- SELECTED CATEGORY PRODUCTS -->
+
+                <section
+                    class="product-list"
+                    id="selected-category-section"
+                    hidden
+                >
+
+                    <h2 id="selected-category-name">
+                        Category Products
+                    </h2>
+
+                    <button
+                        type="button"
+                        id="add-category-product"
+                    >
+                        + Add Product
+                    </button>
+
+                    <input
+                        type="text"
+                        id="product-search"
+                        placeholder="Search products by name..."
+                    >
+
+                    <div id="products-container">
+                        Select a category first.
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- ADD PRODUCT VIEW -->
+            <!-- ================================= -->
+
+            <div id="add-product-view" hidden>
+
+                <header>
+                    <h1>Add New Product</h1>
+                    <p>Add a new product to your store.</p>
+                </header>
+
+                <section
+                    class="product-form"
+                    id="product-form-section"
+                >
+
+                    <h2>Product Details</h2>
+
+                    <form id="product-form">
+
+                        <label for="product-name">
+                            Product Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="product-name"
+                            placeholder="e.g. Golden Arch Mirror"
+                            required
+                        >
+
+                        <label for="product-description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="product-description"
+                            placeholder="Enter product description"
+                        ></textarea>
+
+                        <label for="product-category">
+                            Category
+                        </label>
+
+                        <select id="product-category" required>
+                            <option value="">
+                                Select Category
+                            </option>
+                        </select>
+
+                        <label for="product-image">
+                            Product Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="product-image"
+                            accept="image/png, image/jpeg, image/webp"
+                        >
+
+                        <label for="affiliate-link">
+                            Amazon Affiliate Link
+                        </label>
+
+                        <input
+                            type="url"
+                            id="affiliate-link"
+                            placeholder="Paste your Amazon affiliate link"
+                            required
+                        >
+
+                        <button type="submit">
+                            Add Product
+                        </button>
+
+                        <p id="product-message"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- EDIT PRODUCT VIEW -->
+            <!-- ================================= -->
+
+            <div id="edit-product-view" hidden>
+
+                <header>
+                    <h1>Edit Product</h1>
+                    <p>Update your product information.</p>
+                </header>
+
+                <section class="edit-product-form-section">
+
+                    <form
+                        id="edit-product-form"
+                        class="edit-product-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            id="edit-product-id"
+                        >
+
+                        <div class="edit-form-grid">
+
+                            <div class="edit-form-group">
+
+                                <label for="edit-product-name">
+                                    Product Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="edit-product-name"
+                                    placeholder="Enter product name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="edit-form-group">
+
+                                <label for="edit-product-category">
+                                    Category
+                                </label>
+
+                                <select
+                                    id="edit-product-category"
+                                    required
+                                >
+                                    <option value="">
+                                        Select Category
+                                    </option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="edit-form-group full-width">
+
+                                <label for="edit-product-description">
+                                    Description
+                                </label>
+
+                                <textarea
+                                    id="edit-product-description"
+                                    placeholder="Write a short product description"
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="edit-form-group full-width">
+
+                                <label for="edit-affiliate-link">
+                                    Amazon Affiliate Link
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="edit-affiliate-link"
+                                    placeholder="Paste your Amazon affiliate link"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="edit-form-group full-width">
+
+                                <label for="edit-product-image">
+                                    Replace Product Image (Optional)
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="edit-product-image"
+                                    accept="image/png, image/jpeg, image/webp"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <p id="edit-product-message"></p>
+
+
+                        <div class="edit-form-actions">
+
+                            <button type="submit">
+                                Save Changes
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancel-edit-product"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- IMAGE STORAGE SECTION -->
+        <!-- ================================= -->
+
+        <section
+            class="page-section"
+            id="storage-section"
+            hidden
+        >
+
+            <header>
+                <h1>Image Storage</h1>
+                <p>View images uploaded to your store.</p>
+            </header>
+
+            <section class="storage-panel">
+
+                <button
+                    type="button"
+                    id="load-storage-button"
+                >
+                    Load Images
+                </button>
+
+                <div id="storage-container">
+                    Click Load Images to view your stored images.
+                </div>
+
+            </section>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- SCRIPTS -->
+<!-- ================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

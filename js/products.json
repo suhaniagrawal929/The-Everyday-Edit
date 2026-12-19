@@ -1,0 +1,30 @@
+
+[
+    {
+        "id": 1,
+        "name": "Golden Arch Mirror",
+        "category": "Home Decor",
+        "subcategory": "Mirrors",
+        "description": "A beautiful accent piece for your space.",
+        "image": "images/mirror.jpg",
+        "link": "YOUR_AMAZON_AFFILIATE_LINK"
+    },
+    {
+        "id": 2,
+        "name": "Minimal Desk Organizer",
+        "category": "Electronics",
+        "subcategory": "Desk Gadgets",
+        "description": "Keep your workspace neat and organized.",
+        "image": "images/organizer.jpg",
+        "link": "YOUR_AMAZON_AFFILIATE_LINK"
+    },
+    {
+        "id": 3,
+        "name": "Everyday Tote Bag",
+        "category": "Clothing & Fashion",
+        "subcategory": "Bags",
+        "description": "A simple and stylish everyday essential.",
+        "image": "images/tote.jpg",
+        "link": "YOUR_AMAZON_AFFILIATE_LINK"
+    }
+]

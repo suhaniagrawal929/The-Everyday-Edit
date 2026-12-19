@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Everyday Edit</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    
+<header class="site-header">
+
+    <div class="brand">
+        <h1>The Everyday Edit</h1>
+        <p>Little finds. Beautiful spaces. Everyday inspiration.</p>
+    </div>
+
+    <nav class="navbar">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#collections" class="nav-link">Shop</a>
+        <a href="#collections" class="nav-link">Collections</a>
+    </nav>
+
+</header>
+
+
+    <main>
+        <section class="hero">
+    <div class="hero-content">
+        <p class="hero-tagline">THE ART OF EVERYDAY LIVING</p>
+
+        <h2>Find Something Lovely.</h2>
+
+        <p class="hero-description">
+            Thoughtfully picked finds to make your everyday moments beautiful.
+        </p>
+
+        <a href="#collections" class="shop-btn">
+            Explore Collections
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="hero.jpg" alt="Beautiful everyday lifestyle finds">
+    </div>
+</section>
+
+
+        <section id="collections">
+    <h2>Explore Our Finds</h2>
+
+    
+<div class="search-wrapper">
+    <input
+        type="text"
+        id="search-input"
+        placeholder="Search your favourite finds..."
+    >
+    <button type="button" id="clear-search" hidden>×</button>
+</div>
+
+<div class="store-filters">
+    <select id="category-filter">
+        <option value="">All Categories</option>
+    </select>
+
+    <select id="subcategory-filter" disabled>
+        <option value="">All Subcategories</option>
+    </select>
+
+    <select id="sort-filter">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="az">Name: A–Z</option>
+        <option value="za">Name: Z–A</option>
+    </select>
+</div>
+
+
+
+
+<div class="category-section">
+    <h2>Shop by Category</h2>
+    <p>Explore our carefully selected collections.</p>
+
+    <div class="category-grid" id="category-grid">
+        Loading categories...
+    </div>
+</div>
+
+<button id="back-button">← Back to Categories</button>
+<div id="subcategory-section" hidden>
+    
+    <h2 id="subcategory-heading"></h2>
+    <div id="subcategory-grid" class="category-grid"></div>
+</div>
+
+
+<div id="product-container"></div>
+</section>
+    </main>
+
+    <footer>
+        <p>As an Amazon Associate I earn from qualifying purchases.</p>
+    </footer>
+
+    
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
