@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | The Everyday Edit</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- Left visual section -->
+        <section class="visual-section">
+
+            <div class="brand">
+                THE EVERYDAY EDIT
+            </div>
+
+            <div class="visual-content">
+                <p class="eyebrow">YOUR STORE. YOUR SPACE.</p>
+
+                <h1>
+                    Curate your world.
+                    <span>Beautifully.</span>
+                </h1>
+
+                <p class="visual-description">
+                    Every little detail matters.
+                    Manage your collections and bring
+                    your creative vision to life.
+                </p>
+            </div>
+
+            <p class="visual-footer">
+                Little finds. Beautiful spaces. Everyday inspiration.
+            </p>
+
+        </section>
+
+
+        <!-- Right login section -->
+        <section class="form-section">
+
+            <div class="login-box">
+
+                <div class="login-heading">
+                    <p class="eyebrow">WELCOME BACK</p>
+
+                    <h2>Admin Login</h2>
+
+                    <p>
+                        Sign in to manage your little corner
+                        of the internet.
+                    </p>
+                </div>
+
+                <form id="login-form">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit">
+                     Sign In <span>→</span>
+                     </button>
+
+                     <a href="#" id="forgot-password">Forgot Password?</a>
+
+                     <p id="login-message"></p>
+
+                </form>
+
+                <div class="login-footer">
+                    <span></span>
+                    PRIVATE ADMIN ACCESS
+                    <span></span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

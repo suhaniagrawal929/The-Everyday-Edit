@@ -1,0 +1,9 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f3f0e7"/>
+  <g fill="none" stroke="#85896f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="155" y="95" width="90" height="110" rx="5"/>
+    <path d="M175 95 V80 Q200 45 225 80 V95"/>
+  </g>
+  <text x="200" y="245" text-anchor="middle" font-family="Arial" font-size="17" fill="#62684f">Product Image</text>
+</svg>
